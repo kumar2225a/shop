@@ -29,6 +29,7 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
 
+  
   body{
     background:
       radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1.4px, transparent 1.4px) 0 0/22px 22px,
@@ -344,15 +345,33 @@
   }
   .full-btn.teal{background:var(--teal);}
 
-  /* ---------- contact ---------- */
-  .contact-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-top:8px;
-  }
-  .contact-grid .btn{grid-column:span 1;}
-  .email-link{grid-column:1 / -1;}
+  /* FORCE CONTACT BUTTONS VERTICALLY */
+.contact-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+.contact-grid > .btn {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px;
+  box-sizing: border-box !important;
+  align-items: center;
+  justify-content: center;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Email and location text */
+.contact-grid > .email-link {
+  line-height: 1.25;
+  text-align: center;
+}
+
 
   /* ---------- stamp seal ---------- */
   .stamp-wrap{
