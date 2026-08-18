@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Prabhat Digital Studio</title>
+<link rel="icon" type="image/png" href="icon.png">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+  :root{
+    --ink:#132038;
+    --ink-soft:#3c4a63;
+    --paper:#FAF2DC;
+    --card:#FFFCF3;
+    --marigold:#E9922B;
+    --marigold-deep:#C8721A;
+    --teal:#127A63;
+    --teal-deep:#0B5A49;
+    --stamp:#A6392C;
+    --line:#E4D6AF;
+    --shadow: 0 18px 40px -18px rgba(19,32,56,.35);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1.4px, transparent 1.4px) 0 0/22px 22px,
+      linear-gradient(180deg,#0E1A2E 0%, #101F38 60%, #0C1728 100%);
+    min-height:100vh;
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:36px 14px 60px;
+  }
+
+  .sheet{
+    width:100%;
+    max-width:560px;
+  }
+
+  .card{
+    background:var(--paper);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(19,32,56,.06);
+  }
+
+  /* ---------- perforated top strip ---------- */
+  .perf{
+    height:16px;
+    background:
+      radial-gradient(circle at 10px 0, #0E1A2E 6px, transparent 6.5px) repeat-x;
+    background-size:20px 16px;
+    background-color:var(--marigold);
+  }
+
+  /* ---------- header ---------- */
+  .header{
+    background:var(--marigold);
+    padding:26px 26px 30px;
+    position:relative;
+    color:var(--ink);
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+.monogram {
+    flex: 0 0 auto;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255,255,255,.55);
+    overflow: hidden;
+}
+
+.monogram img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+  .brand-name{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:26px;
+    line-height:1.1;
+    margin:0;
+    letter-spacing:.2px;
+  }
+  .tagline{
+    margin:6px 0 0;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.4px;
+    color:#3a2a0f;
+    opacity:.85;
+  }
+  .status-pill{
+    margin-top:16px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(19,32,56,.92);
+    color:#EFFBF6;
+    padding:7px 14px 7px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.3px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#37D99A;
+    box-shadow:0 0 0 0 rgba(55,217,154,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(55,217,154,.55);}
+    70%{box-shadow:0 0 0 8px rgba(55,217,154,0);}
+    100%{box-shadow:0 0 0 0 rgba(55,217,154,0);}
+  }
+
+  /* ---------- quick action buttons ---------- */
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:20px 22px 6px;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    text-decoration:none;
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:13px 10px;
+    border-radius:12px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+    color:var(--ink);
+  }
+  .btn:active{transform:scale(.96);}
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-deep);}
+  .btn-outline{background:var(--card); border-color:var(--ink); }
+  .btn-outline:hover{background:#fff;}
+  .btn-stamp{background:var(--stamp); color:#fff;}
+
+  /* ---------- generic section ---------- */
+  .section{
+    padding:22px 22px 4px;
+  }
+  .section-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:1.4px;
+    color:var(--teal-deep);
+    text-transform:uppercase;
+  }
+
+  /* ---------- wifi ticket ---------- */
+  .ticket{
+    margin:8px 22px 0;
+    background:var(--card);
+    border-radius:16px;
+    border:1.5px dashed var(--line);
+    padding:18px 18px 16px;
+    position:relative;
+  }
+  .ticket-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+  }
+  .ticket-badge{
+    background:#EAF6F1;
+    color:var(--teal-deep);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.6px;
+    padding:4px 9px;
+    border-radius:999px;
+  }
+  .wifi-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+    border-top:1px solid var(--line);
+  }
+  .wifi-row:first-of-type{border-top:1px solid var(--line); margin-top:12px;}
+  .wifi-label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.6px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .wifi-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    word-break:break-all;
+    text-align:right;
+  }
+  .ticket-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+  }
+  .chip-btn{
+    flex:1;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:10px 8px;
+    font-size:12.5px;
+    font-weight:600;
+    font-family:'Work Sans',sans-serif;
+    cursor:pointer;
+    transition:background .15s ease, transform .12s ease;
+  }
+  .chip-btn:active{transform:scale(.96);}
+  .chip-btn.alt{background:var(--marigold-deep);}
+  .ticket-note{
+    margin:12px 2px 0;
+    font-size:11.5px;
+    line-height:1.5;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- services grid ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:4px;
+  }
+  .service-card{
+    background:var(--card);
+    border-radius:14px;
+    padding:14px 8px 12px;
+    text-align:center;
+    border:1px solid var(--line);
+  }
+  .service-icon{font-size:22px; line-height:1;}
+  .service-title{
+    font-size:11.5px;
+    font-weight:700;
+    margin:8px 0 3px;
+    color:var(--ink);
+    line-height:1.2;
+  }
+  .service-desc{
+    font-size:9.5px;
+    line-height:1.35;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  /* ---------- utility cards (send doc / payment) ---------- */
+  .util-card{
+    margin:8px 22px 0;
+    background:var(--card);
+    border-radius:16px;
+    border:1px solid var(--line);
+    padding:18px;
+  }
+  .util-card p{
+    margin:2px 0 14px;
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  .upi-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#F4EEDB;
+    border-radius:10px;
+    padding:11px 13px;
+    margin-bottom:14px;
+  }
+  .upi-id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+  }
+  .copy-mini{
+    background:none;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    padding:2px 4px;
+  }
+  .full-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    text-decoration:none;
+    color:#fff;
+    background:var(--marigold-deep);
+    font-weight:600;
+    font-size:14px;
+    padding:13px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+  }
+  .full-btn.teal{background:var(--teal);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:8px;
+  }
+  .contact-grid .btn{grid-column:span 1;}
+  .email-link{grid-column:1 / -1;}
+
+  /* ---------- stamp seal ---------- */
+  .stamp-wrap{
+    display:flex;
+    justify-content:center;
+    margin:26px 0 6px;
+  }
+  .stamp{
+    width:132px;height:132px;
+    transform:rotate(-9deg);
+    opacity:.9;
+  }
+  .stamp-ring{fill:none; stroke:var(--stamp); stroke-width:2;}
+  .stamp-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.2px;
+    font-weight:600;
+    fill:var(--stamp);
+    letter-spacing:1.5px;
+  }
+  .stamp-center{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    fill:var(--stamp);
+  }
+  .stamp-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:7px;
+    fill:var(--stamp);
+    letter-spacing:1px;
+  }
+
+  .nfc-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:0 22px 4px;
+  }
+
+  .footer{
+    padding:18px 26px 26px;
+    text-align:center;
+  }
+  .footer p{
+    font-size:10.5px;
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .footer-brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+    opacity:.7;
+    margin-bottom:8px;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:50;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  @media (max-width:380px){
+    .services-grid{grid-template-columns:repeat(3,1fr); gap:8px;}
+    .service-title{font-size:10.5px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot{animation:none;}
+    .btn, .chip-btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="card">
+    <div class="perf"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand-row">
+        <img src="icon.png" alt="PD" class="monogram">
+
+        <div>
+          <h1 class="brand-name">Prabhat Digital Studio</h1>
+          <p class="tagline">Digital &nbsp;•&nbsp; CSC &nbsp;•&nbsp; Printing &nbsp;•&nbsp; Stationery</p>
+        </div>
+      </div>
+      <span class="status-pill"><span class="dot"></span>Customer services available</span>
+    </header>
+
+    <!-- QUICK ACTIONS -->
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wa.me/919234336801?text=Hello%20Prabhat%20Digital%20Studio%20%26%20CSC%20Centre%2C%20I%20need%20help." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: rgb(255, 255, 255);"></i>WhatsApp</a>
+      <button class="btn btn-stamp" onclick="document.getElementById('payment').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-wallet" style="color: rgb(255, 255, 255);"></i>Pay UPI</button>
+      <a class="btn btn-outline" href="tel:+919234336801"><i class="fa-solid fa-phone" style="color: rgb(27, 142, 107);"></i>Call Us</a>
+      <a class="btn btn-outline" href="https://maps.app.goo.gl/GoHQtaY3Sa4HjqnW9" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" style="color: rgb(189, 34, 34);"></i>Location</a>
+    </div>
+
+    <!-- WIFI TICKET -->
+    <div class="section">
+      <p class="section-title"><i class="fa-solid fa-wifi" style="color: rgb(82, 170, 83);"></i>Free Customer Wi‑Fi</p>
+    </div>
+    <div class="ticket">
+      <div class="ticket-top">
+        <span class="ticket-badge">FREE • FOR CUSTOMERS</span>
+      </div>
+      <div class="wifi-row">
+        <span class="wifi-label">SSID</span>
+        <span class="wifi-value">Prabhat Digital Studio</span>
+      </div>
+      <div class="wifi-row">
+        <span class="wifi-label">Password</span>
+        <span class="wifi-value" id="wifiPass">123456789</span>
+      </div>
+      <div class="ticket-actions">
+        <button class="chip-btn" onclick="copyText('123456789','Password copied')"><i class="fa-solid fa-copy" style="color: rgb(255, 255, 255);"></i> Copy Password</button>
+        <button class="chip-btn alt" onclick="copyText('Network: Prabhat Digital Studio\nPassword: 123456789','Wi‑Fi details copied')"><i class="fa-solid fa-copy" style="color: rgb(255, 255, 255);"></i> Copy Wi‑Fi Details</button>
+      </div>
+      <p class="ticket-note">Phones may not connect automatically from a webpage. Copy the details above and open your phone's Wi‑Fi settings, or type them in manually.</p>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section" style="margin-top:8px;">
+      <p class="section-title"><span class="eyebrow">One tap</span></p>
+      <p class="section-title" style="margin-top:-8px;"><i class="fa-solid fa-bolt" style="color: rgb(223, 149, 45);"></i> Our Services</p>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-file-contract" style="color: rgb(98, 146, 223);"></i></div><div class="service-title">Online Forms</div><div class="service-desc">Form filling &amp; application help</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-building" style="color: rgb(106, 176, 79);"></i></div><div class="service-title">CSC Services</div><div class="service-desc">Common CSC services, subject to availability</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-address-card" style="color: rgb(89, 156, 211);"></i></div><div class="service-title">PAN Services</div><div class="service-desc">PAN-related help where available</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-credit-card" style="color: rgb(206, 152, 76);"></i></div><div class="service-title">Bill Payment</div><div class="service-desc">Recharge &amp; payment assistance</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-print" style="color: rgb(186, 65, 87);"></i></div><div class="service-title">Print &amp; Xerox</div><div class="service-desc">B&amp;W and colour printing</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-file-pdf" style="color: rgb(230, 126, 34);"></i></div><div class="service-title">Scan &amp; PDF</div><div class="service-desc">Scanning &amp; document work</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-camera" style="color: rgb(52, 152, 219);"></i></div><div class="service-title">Photo Service</div><div class="service-desc">Passport-size photo help</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-book" style="color: rgb(155, 89, 182);"></i></div><div class="service-title">Stationery</div><div class="service-desc">School &amp; office essentials</div></div>
+        <div class="service-card"><div class="service-icon"><i class="fa-solid fa-laptop" style="color: rgb(46, 204, 136);"></i></div><div class="service-title">Online Applications</div><div class="service-desc">Eligible application assistance</div></div>
+      </div>
+    </div>
+
+    <!-- SEND DOCUMENT -->
+    <div class="util-card">
+      <p class="section-title" style="margin-bottom:6px;"><i class="fa-solid fa-folder-open" style="color: rgb(62, 133, 51);"></i> Send a Document</p>
+      <p>Send a PDF or a photo on WhatsApp and tell us what you need — printed, scanned, or filled out.</p>
+      <a class="full-btn teal" href="https://wa.me/919234336801?text=Hello%20Prabhat%2C%20I%20am%20sending%20a%20document.%20Please%20help%20me%20with%20it." target="_blank" rel="noopener"><i class="fa-solid fa-file-export" style="color: rgb(255, 255, 255);"></i> Send on WhatsApp</a>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="util-card" id="payment">
+      <p class="section-title" style="margin-bottom:6px;"><i class="fa-solid fa-credit-card" style="color: rgb(206, 152, 76);"></i> Quick Payment</p>
+      <div class="upi-row">
+        <span class="upi-id" id="upiId">9234336801@okbizaxis</span>
+        <button class="copy-mini" onclick="copyText('9234336801@okbizaxis','UPI ID copied')" aria-label="Copy UPI ID"><i class="fa-solid fa-copy" style="color: rgb(165, 122, 43);"></i></button>
+      </div>
+      <a class="full-btn" href="upi://pay?pa=9234336801@okbizaxis&pn=Prabhat%20Digital%20Studio&cu=INR"><i class="fa-solid fa-wallet" style="color: rgb(255, 255, 255);"></i> Open UPI Payment</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section" style="margin-top:8px;">
+      <p class="section-title"><i class="fa-solid fa-phone" style="color: rgb(142, 31, 27);"></i> Contact &amp; Visit</p>
+      <div class="contact-grid">
+        <a class="btn btn-outline" href="tel:+919234336801"><i class="fa-solid fa-phone" style="color: rgb(27, 142, 107);"></i> Call</a>
+        <a class="btn btn-outline" href="https://wa.me/919234336801" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: rgb(27, 142, 107);"></i> WhatsApp</a>
+        <a class="btn btn-outline email-link" href="mailto:prabhat.kumar273@gmail.com"><i class="fa-solid fa-envelope" style="color: rgb(27, 142, 107);"></i> Email: prabhat.kumar273@gmail.com</a>
+        <a class="btn btn-outline email-link" href="https://maps.app.goo.gl/GoHQtaY3Sa4HjqnW9" target="_blank" rel="noopener"><i class="fa-solid fa-map-marker-alt" style="color: rgb(27, 142, 107);"></i> Open Shop Location</a>
+      </div>
+    </div>
+
+    <!-- STAMP SIGNATURE -->
+    <div class="stamp-wrap">
+      <svg class="stamp" viewBox="0 0 160 160">
+        <circle class="stamp-ring" cx="80" cy="80" r="72"/>
+        <circle class="stamp-ring" cx="80" cy="80" r="58"/>
+        <path id="stampCircle" d="M80,80 m-65,0 a65,65 0 1,1 130,0 a65,65 0 1,1 -130,0" fill="none"/>
+        <text class="stamp-text">
+          <textPath href="#stampCircle" startOffset="2%">PRABHAT DIGITAL STUDIO • CSC CENTRE •</textPath>
+        </text>
+        <text x="80" y="76" text-anchor="middle" class="stamp-center">TRUSTED</text>
+        <text x="80" y="94" text-anchor="middle" class="stamp-sub">LOCAL SERVICE</text>
+      </svg>
+    </div>
+
+    <p class="nfc-note"><i class="fa-solid fa-mobile-button" style="color: rgb(52, 103, 87);"></i> Designed for NFC access and mobile phones</p>
+
+    <div class="footer">
+    <p class="footer-brand">— PRABHAT DIGITAL STUDIO —</p>
+    <p>CSC services are subject to applicable authorisation and customer eligibility.</p>
+
+    <p style="margin-top: 25px;">
+        Designed, Developed & Maintained by
+        <a href="https://www.linkedin.com/in/sawanmahna" target="_blank" rel="noopener noreferrer"
+           style="color: inherit; text-decoration: none; font-weight: bold;">Sawan</a>
+    </p>
+</div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function copyText(text, message){
+    const done = () => showToast(message);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+  let toastTimer;
+  function showToast(message){
+    const el = document.getElementById('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> el.classList.remove('show'), 1800);
+  }
+</script>
+
+</body>
+</html>
